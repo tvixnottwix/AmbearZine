@@ -19,6 +19,7 @@ h1 {
     font-size: clamp(32px, 5vw, 56px);
     font-weight: normal;
     margin: 0;
+    color: #C25BA3;
 }
 
 header p {
