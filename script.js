@@ -1,4 +1,4 @@
-const totalPages = 47;
+const totalPages = 4;
 
 const pages = Array.from(
     { length: totalPages },
