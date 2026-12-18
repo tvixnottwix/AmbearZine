@@ -23,6 +23,8 @@ const pageFlip = new St.PageFlip(
         maxHeight: 700,
         maxShadowOpacity: 0.5,
         showCover: true,
+        startPage: 0,
+        autoSize: true,
         usePortrait: true,
         mobileScrollSupport: false,
         flippingTime: 900,
