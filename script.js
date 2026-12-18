@@ -1,11 +1,15 @@
-
-const totalPages = 12;
+const totalPages = 47;
 
 const pages = Array.from(
     { length: totalPages },
-    (_, i) =>
-        `pages/page-${String(i + 1).padStart(2, "0")}.jpg`
+    (_, i) => `./pages/page-${String(i + 1).padStart(2, "0")}.png`
 );
+
+pages.forEach(src => {
+    const img = new Image();
+    img.onerror = () => console.error("Cannot load:", src);
+    img.src = src;
+});
 
 const pageFlip = new St.PageFlip(
     document.getElementById("book"),
