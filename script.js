@@ -5,14 +5,23 @@ const pages = Array.from(
     (_, i) => `./pages/page-${String(i + 1).padStart(2, "0")}.png`
 );
 
-pages.forEach(src => {
-    const img = new Image();
+const book = document.getElementById("book");
+
+pages.forEach((src, i) => {
+    const page = document.createElement("div");
+    page.className = "page";
+
+    const img = document.createElement("img");
+    img.alt = `Page ${i + 1}`;
     img.onerror = () => console.error("Cannot load:", src);
     img.src = src;
+
+    page.appendChild(img);
+    book.appendChild(page);
 });
 
 const pageFlip = new St.PageFlip(
-    document.getElementById("book"),
+    book,
     {
         width: 500,
         height: 700,
@@ -32,7 +41,24 @@ const pageFlip = new St.PageFlip(
     }
 );
 
-pageFlip.loadFromImages(pages);
+pageFlip.loadFromHTML(document.querySelectorAll(".page"));
+
+function centerCovers(state) {
+    const index = pageFlip.getCurrentPageIndex();
+    const twoPages = pageFlip.getOrientation() === "landscape";
+    const still = state !== "flipping";
+    const backIsAlone = totalPages % 2 === 0;
+
+    book.classList.toggle("on-front", twoPages && still && index === 0);
+    book.classList.toggle(
+        "on-back",
+        twoPages && still && backIsAlone && index === totalPages - 1
+    );
+}
+
+pageFlip.on("changeState", (event) => centerCovers(event.data));
+pageFlip.on("changeOrientation", () => centerCovers(pageFlip.getState()));
+centerCovers("read");
 
 document.getElementById("prev").onclick = () => {
     pageFlip.flipPrev();
